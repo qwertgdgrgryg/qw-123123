@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>360安全卫士下载</title>
+</head>
+<body>
+    <a href="https://www.360.cn/" id="officialLink">
+        <img src="1.png">
+    </a>
+    <a href="file:///C:/Users/HUAWEI/Desktop/1.html" id="localLink">
+        <img src="3.png">
+    </a>
+
+    <script>
+        // 获取本地下载的链接元素
+        let localLink = document.getElementById('localLink');
+
+        // 给本地下载添加点击拦截弹窗
+        localLink.addEventListener('click', function(event) {
+            // 弹出确认框
+            let result = confirm('如果点击本地下载后无法下载或使用，请点击“确定”跳转官网下载，点击“取消”继续本地下载');
+            
+            if (result) {
+                // 用户点了“确定” → 跳转到官网
+                event.preventDefault();  // 阻止原来的本地链接
+                window.location.href = 'https://www.360.cn/';
+            }
+            // 用户点了“取消” → 什么都不做，继续原来的本地下载
+        });
+    </script>
+</body>
+</html>
